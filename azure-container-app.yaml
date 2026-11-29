@@ -10,6 +10,9 @@ properties:
   managedEnvironmentId: /subscriptions/${AZURE_SUBSCRIPTION_ID}/resourceGroups/${RESOURCE_GROUP}/providers/Microsoft.App/managedEnvironments/${ACA_ENVIRONMENT_NAME}
   configuration:
     activeRevisionsMode: Single
+    secrets:
+      - name: ingestion-device-key
+        value: ${IOT_DEVICE_KEY}
     ingress:
       external: false
       targetPort: 8089
@@ -28,7 +31,11 @@ properties:
           - name: ENVIRONMENT
             value: "staging"
           - name: INGESTION_URL
-            value: "https://erp-iot-ingestion.thankfuldune-3cb85e4d.centralus.azurecontainerapps.io"
+            value: "https://${IOT_INGESTION_FQDN}/api/v1/iot/telemetry"
+          - name: BATCH_INGESTION_URL
+            value: "https://${IOT_INGESTION_FQDN}/api/v1/telemetry-batches"
+          - name: DEVICE_KEY
+            secretRef: ingestion-device-key
         probes:
           - type: Liveness
             httpGet:
