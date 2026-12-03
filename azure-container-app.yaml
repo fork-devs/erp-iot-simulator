@@ -1,6 +1,4 @@
-# =============================================================================
-# MANIFIESTO AZURE CONTAINER APPS (ACA) — ERP IOT SIMULATOR
-# =============================================================================
+# Azure Container Apps manifest for erp-iot-simulator
 
 apiVersion: 2024-03-01
 location: eastus2
