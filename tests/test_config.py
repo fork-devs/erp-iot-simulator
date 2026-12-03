@@ -19,6 +19,8 @@ def test_custom_env_config(monkeypatch):
     monkeypatch.setenv("DEFAULT_RANDOM_SEED", "12345")
     monkeypatch.setenv("EMISSION_MODE", "BATCH")
     monkeypatch.setenv("DEFAULT_BRANCH_ID", "branch-custom-99")
+    monkeypatch.setenv("INGESTION_URL", "https://ingestion.example.test/api/v1/iot/telemetry")
+    monkeypatch.setenv("BATCH_INGESTION_URL", "https://ingestion.example.test/api/v1/telemetry-batches")
 
     settings = Settings()
     assert settings.SERVER_PORT == 9999
@@ -26,3 +28,5 @@ def test_custom_env_config(monkeypatch):
     assert settings.DEFAULT_RANDOM_SEED == 12345
     assert settings.EMISSION_MODE == "BATCH"
     assert settings.DEFAULT_BRANCH_ID == "branch-custom-99"
+    assert settings.INGESTION_URL == "https://ingestion.example.test/api/v1/iot/telemetry"
+    assert settings.BATCH_INGESTION_URL == "https://ingestion.example.test/api/v1/telemetry-batches"
